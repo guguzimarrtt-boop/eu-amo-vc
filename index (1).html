@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU TE AMO ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+overflow:hidden;height:100vh;display:flex;justify-content:center;align-items:center;
+background:linear-gradient(135deg,#ff8ec7,#ff5ca8,#ff99cc);
+font-family:Arial,sans-serif;
+}
+h1{
+position:absolute;z-index:10;font-size:90px;font-weight:bold;color:#ff1493;
+text-shadow:0 0 10px #fff,0 0 25px #ff1493;
+animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.heart{position:absolute;pointer-events:none;animation:float linear forwards}
+@keyframes float{
+0%{transform:translate(0,0) rotate(0);opacity:0}
+10%{opacity:1}
+100%{transform:translate(var(--x),var(--y)) rotate(720deg) scale(1.5);opacity:0}
+}
+</style>
+</head>
+<body>
+<h1>EU TE AMO ❤️</h1>
+<script>
+function heart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent='💖';
+ h.style.left=Math.random()*innerWidth+'px';
+ h.style.top=Math.random()*innerHeight+'px';
+ h.style.fontSize=(20+Math.random()*50)+'px';
+ h.style.setProperty('--x',(Math.random()*900-450)+'px');
+ h.style.setProperty('--y',(Math.random()*900-450)+'px');
+ const d=4+Math.random()*5;
+ h.style.animationDuration=d+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),d*1000);
+}
+setInterval(heart,100);
+</script>
+</body>
+</html>
